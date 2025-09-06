@@ -1,0 +1,55 @@
+---
+Problem Statement:
+- Many students are unsure about what to do next in their learning journey.
+- Roadmap Platform solves this by letting students view others’ profiles and skill timelines to get clarity about their own domain path.
+
+description:
+- Roadmap is a platform where users can upload or directly import their GitHub repositories and LinkedIn posts into their profile.
+- Any user can view another profile and explore their project timelines and skills.
+
+workflow1:
+- User enters and sees the homepage with posts from others.
+- If user clicks **Login**, a Clerk Auth window opens.
+  - Two options: Google Auth OR Form (email, name, username, password).
+  - Create two dedicated pages: **Login** and **Register**.
+- After successful login:
+  - If first-time user → show **Roadmap Builder**:
+    - A vertical timeline with rounded circles connected by lines.
+    - Each circle = a skill node (e.g., HTML, CSS, JS).
+    - **Add button (+)** creates a new circle with a line.
+  - Each skill node has options to:
+    - Import from GitHub → user connects account → fetch repos.
+    - Import from LinkedIn → user connects account → fetch posts.
+- When importing:
+  - GitHub/LinkedIn data is saved in DB.
+  - Scraper + AI extracts **title, description, and images**.
+  - Example DB structure:
+    ```
+    roadmap1: skill = "HTML"
+      github1: { link, title, description, images }
+      github2: { link, title, description, images }
+      linkedin1: { link, title, description, images }
+    ```
+
+workflow2:
+- Homepage `/` is a **public route**.
+  - Anyone can view posts and profiles.
+  - Like, Comment, Follow → require login.
+- Without login:
+  - User can view but cannot like, comment, or follow.
+- After login:
+  - `/profile` → personal profile dashboard.
+  - Profiles have shareable links → others can explore skill timelines.
+
+globs:
+- Use **TypeScript (.tsx)** everywhere.
+- Use **ShadCN UI** for consistent components.
+- Keep **types** in separate files for clean development.
+- Maintain a **consistent design system** (spacing, colors, typography).
+- use bun for installing everything
+- we will user app dir
+
+
+alwaysApply: true
+
+---

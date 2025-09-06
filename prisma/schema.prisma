@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @map("_id") @default(auto()) @db.ObjectId
+  email         String         @unique
+  username      String         @unique
+  name          String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  roadmapNodes  RoadmapNode[]
+}
+
+model RoadmapNode {
+  id              String           @id @map("_id") @default(auto()) @db.ObjectId
+  skill           String
+  order           Int
+  userId          String           @db.ObjectId
+  user            User             @relation(fields: [userId], references: [id])
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  githubProjects  GitHubProject[]
+  linkedinPosts   LinkedInPost[]
+}
+
+model GitHubProject {
+  id            String      @id @map("_id") @default(auto()) @db.ObjectId
+  link          String
+  title         String
+  description   String?
+  images        String[]
+  roadmapNodeId String      @db.ObjectId
+  roadmapNode   RoadmapNode @relation(fields: [roadmapNodeId], references: [id])
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model LinkedInPost {
+  id            String      @id @map("_id") @default(auto()) @db.ObjectId
+  link          String
+  title         String
+  description   String?
+  images        String[]
+  roadmapNodeId String      @db.ObjectId
+  roadmapNode   RoadmapNode @relation(fields: [roadmapNodeId], references: [id])
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
